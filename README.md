@@ -3,6 +3,8 @@
 Podcast と BGM を同時に再生し、音量・速度・イコライザーを別々に調整できる Web アプリです。
 Podcast は [LISTEN](https://listen.style/) の番組か手元の音声ファイル、BGM は `public/bgm/` に置いた曲か手元の音声ファイルを使います。
 
+LISTEN とは関係のない個人が作った、非公式のアプリです。
+
 ベータ版です。予告なく機能が変わったり、保存した番組や再生位置が消えたりすることがあります。
 
 **すぐ使う:** <https://haya256.github.io/podcast-player-h2/>
