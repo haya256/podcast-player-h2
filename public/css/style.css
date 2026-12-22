@@ -147,3 +147,9 @@ fieldset .slider output { grid-area: 1 / 3; text-align: right; }
 .tracks button:focus-visible { outline-offset: -2px; }
 .tracks button[aria-current] { box-shadow: inset 4px 0 var(--accent); font-weight: 600; }
 .tracks small { display: block; color: var(--muted); font-weight: 400; }
+
+footer { margin-top: 24px; color: var(--muted); font-size: 0.875rem; }
+footer h2 { color: inherit; font-size: 1rem; }
+footer ul, footer p { margin: 6px 0; }
+footer ul { padding-left: 1.4em; }
+footer a { color: inherit; }

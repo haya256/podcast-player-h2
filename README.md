@@ -5,6 +5,13 @@ Podcast は [LISTEN](https://listen.style/) の番組か手元の音声ファイ
 
 **すぐ使う:** <https://haya256.github.io/podcast-player-h2/>
 
+## 動作環境
+
+- iPhone・iPad: iOS / iPadOS 17.5 以降
+- パソコン・Android: Chrome・Edge 123 以降、Safari 17.5 以降、Firefox 120 以降
+
+使っている機能から割り出した目安です。実際に確認したのは、iPhone 16e と、パソコンの Chromium 系ブラウザです。
+
 ## 手元で動かす
 
 ```bash
