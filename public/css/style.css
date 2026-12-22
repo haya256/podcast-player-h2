@@ -22,7 +22,7 @@ body {
   color: var(--text);
   font: 16px/1.5 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
-h1 { margin: 0 0 12px; font-size: 1.125rem; }
+h1 { margin: 0 0 12px; font-size: 1rem; }
 h2 { margin: 0; color: var(--accent); font-size: 1.125rem; }
 
 #decks {
@@ -153,3 +153,14 @@ footer h2 { color: inherit; font-size: 1rem; }
 footer ul, footer p { margin: 6px 0; }
 footer ul { padding-left: 1.4em; }
 footer a { color: inherit; }
+
+.beta {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: 2px;
+}

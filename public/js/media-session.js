@@ -32,7 +32,7 @@ export function setupMediaSession(mixer, onError) {
     if (!deck.loaded) return;
     if (deck.title !== title) {
       title = deck.title;
-      session.metadata = new MediaMetadata({ title, artist: "Podcast ミキサー" });
+      session.metadata = new MediaMetadata({ title, artist: "Podcast BGM Mixer for LISTEN" });
     }
     session.playbackState = mixer.playing ? "playing" : "paused";
     if (Number.isFinite(deck.duration) && deck.duration > 0) {
