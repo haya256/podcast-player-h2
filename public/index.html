@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Podcast ミキサー</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/ui.js"></script>
+</head>
+<body>
+  <h1>Podcast ミキサー</h1>
+
+  <main id="decks"></main>
+
+  <!-- 起動時に Deck A の中へ移す -->
+  <details id="podcast" class="picker" open>
+    <summary>LISTEN の番組から選ぶ</summary>
+    <form data-ref="add">
+      <input type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"
+        data-ref="url" aria-label="LISTEN の番組の URL" placeholder="https://listen.style/p/番組名">
+      <button>追加</button>
+    </form>
+    <div class="shows" data-ref="shows" hidden>
+      <select data-ref="show" aria-label="番組"></select>
+      <button type="button" data-ref="refresh">更新</button>
+      <button type="button" data-ref="remove">外す</button>
+    </div>
+    <p class="status" data-ref="status" role="status" hidden></p>
+    <ul class="tracks" data-ref="episodes" hidden></ul>
+  </details>
+
+  <!-- 起動時に Deck B の中へ移す -->
+  <details id="bgm" class="picker" open hidden>
+    <summary>用意した BGM から選ぶ</summary>
+    <ul class="tracks" data-ref="songs"></ul>
+  </details>
+
+  <section id="master" aria-label="マスター">
+    <button type="button" id="play-all" class="primary" disabled>両方再生</button>
+    <label class="slider">
+      <span>全体の音量</span><output data-output="volume"></output>
+      <input type="range" data-control="volume" min="0" max="1" step="0.01">
+    </label>
+  </section>
+
+  <template id="deck-template">
+    <section class="deck">
+      <header>
+        <h2 data-ref="title"></h2>
+        <label class="file button">
+          ファイルを選ぶ
+          <input type="file" data-ref="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac">
+        </label>
+      </header>
+      <p class="filename" data-ref="filename">音声が選ばれていません</p>
+      <p class="message" data-ref="message" role="alert" hidden></p>
+
+      <input type="range" class="seek" data-ref="seek" aria-label="再生位置" min="0" max="0" step="0.1" value="0">
+      <div class="times"><span data-ref="current"></span><span data-ref="duration"></span></div>
+
+      <div class="transport">
+        <button type="button" data-ref="back">15秒戻る</button>
+        <button type="button" data-ref="play" class="primary">再生</button>
+        <button type="button" data-ref="forward">30秒進む</button>
+      </div>
+
+      <label class="slider">
+        <span>音量</span><output data-output="volume"></output>
+        <input type="range" data-control="volume" min="0" max="1.5" step="0.01">
+      </label>
+      <label class="slider">
+        <span>速度</span><output data-output="rate"></output>
+        <input type="range" data-control="rate" min="0.5" max="2" step="0.05">
+      </label>
+      <div class="options">
+        <label><input type="checkbox" data-control="pitch">音の高さを保つ</label>
+        <label><input type="checkbox" data-control="loop">ループ</label>
+        <button type="button" data-ref="rate-reset">速度を1倍に</button>
+      </div>
+
+      <fieldset>
+        <legend>イコライザー</legend>
+        <label class="slider">
+          <span>低音</span><output data-output="low"></output>
+          <input type="range" data-control="low" min="-12" max="12" step="1">
+        </label>
+        <label class="slider">
+          <span>中音</span><output data-output="mid"></output>
+          <input type="range" data-control="mid" min="-12" max="12" step="1">
+        </label>
+        <label class="slider">
+          <span>高音</span><output data-output="high"></output>
+          <input type="range" data-control="high" min="-12" max="12" step="1">
+        </label>
+        <button type="button" data-ref="eq-reset">EQをリセット</button>
+      </fieldset>
+    </section>
+  </template>
+</body>
+</html>

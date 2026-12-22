@@ -1,0 +1,13 @@
+# PMO管理ディレクトリ（非公開）
+pmo/
+
+# 設定ファイル（非公開）
+config/
+
+# ユーザーデータ（非公開）
+data/
+
+# 自分専用の Claude への指示（非公開）
+CLAUDE.local.md
+
+.DS_Store
