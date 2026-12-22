@@ -54,3 +54,11 @@ test("Library は壊れた保存内容でも起動する", () => {
   assert.deepEqual(library.shows, []);
   assert.equal(library.getProgress("ep"), null);
 });
+
+test("Library の初期の番組は、外したら復活しない", () => {
+  const storage = memoryStorage();
+  const defaults = [{ slug: "sample", title: "Sample" }];
+  assert.deepEqual(new Library(storage, defaults).shows, defaults);
+  new Library(storage, defaults).removeShow("sample");
+  assert.deepEqual(new Library(storage, defaults).shows, []);
+});

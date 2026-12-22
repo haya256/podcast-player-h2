@@ -3,11 +3,13 @@ import { formatTime } from "./format.js";
 import { Library } from "./library.js";
 
 const SAVE_INTERVAL_MS = 5000;
+// 初めて開いた人がすぐ試せるように、最初から入れておく番組
+const SAMPLE_SHOWS = [{ slug: "haya2_", title: "haya2_" }];
 
 /** LISTEN の番組登録とエピソード一覧。選んだ回を deck で再生し、再生位置を保存する */
 export function setupPodcast(root, deck, onPlayError) {
   const $ = (name) => root.querySelector(`[data-ref="${name}"]`);
-  const library = new Library(localStorage);
+  const library = new Library(localStorage, SAMPLE_SHOWS);
   const buttons = new Map(); // エピソードの id → 一覧のボタン
   let currentSlug = null;
   let request = 0;

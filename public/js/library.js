@@ -7,10 +7,11 @@ export class Library {
   #shows;
   #progress;
 
-  constructor(storage) {
+  /** defaultShows は、番組をまだ一度も保存していないときに使う。外したあとは復活しない */
+  constructor(storage, defaultShows = []) {
     this.#storage = storage;
     const shows = this.#read(SHOWS_KEY);
-    this.#shows = Array.isArray(shows) ? shows.filter((show) => show?.slug) : [];
+    this.#shows = Array.isArray(shows) ? shows.filter((show) => show?.slug) : defaultShows;
     const progress = this.#read(PROGRESS_KEY);
     this.#progress = new Map(progress && typeof progress === "object" ? Object.entries(progress) : []);
   }
