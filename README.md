@@ -3,7 +3,9 @@
 Podcast と BGM を同時に再生し、音量・速度・イコライザーを別々に調整できる Web アプリです。
 Podcast は [LISTEN](https://listen.style/) の番組か手元の音声ファイル、BGM は `public/bgm/` に置いた曲か手元の音声ファイルを使います。
 
-## 使い方
+**すぐ使う:** <https://haya256.github.io/podcast-player-h2/>
+
+## 手元で動かす
 
 ```bash
 npm start
@@ -30,7 +32,7 @@ npm start
 
 ## 公開するとき
 
-`public/` は静的なファイルだけなので、GitHub Pages などにそのまま置けます。
+`main` に push すると、GitHub Actions がテストをしてから `public/` を GitHub Pages に公開します。静的なファイルだけなので、ほかの配信サービスにもそのまま置けます。
 
 - BGM の一覧は `public/bgm/index.json` です。`npm start` で開いたときに自動で更新します。手動で更新するときは `npm run bgm` を実行します
 - `public/bgm/` に置いた曲は、公開すると誰でもダウンロードできます。再配布してよい曲だけを置いてください
